@@ -302,7 +302,7 @@ const DISPLAY_FRAG = /* glsl */ `
 
 export class StudioPhotoRenderer {
   private readonly renderer: THREE.WebGLRenderer;
-  private readonly displayCtx: CanvasRenderingContext2D;
+  private displayCtx: CanvasRenderingContext2D;
   private readonly photoScene: THREE.Scene;
   private readonly keyLight: THREE.DirectionalLight;
   private readonly fillLight: THREE.DirectionalLight;
@@ -334,7 +334,7 @@ export class StudioPhotoRenderer {
   private rafId = 0;
   private activeToken = 0;
 
-  constructor(renderer: THREE.WebGLRenderer, private readonly displayCanvas: HTMLCanvasElement) {
+  constructor(renderer: THREE.WebGLRenderer, private displayCanvas: HTMLCanvasElement) {
     this.renderer = renderer;
     this.displayCtx = displayCanvas.getContext('2d')!;
     this.photoScene = new THREE.Scene();
@@ -481,6 +481,21 @@ export class StudioPhotoRenderer {
     });
     this.quadMesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.accumMat);
     this.quadScene.add(this.quadMesh);
+  }
+
+  setDisplayCanvas(nextCanvas: HTMLCanvasElement): void {
+    if (this.displayCanvas === nextCanvas) return;
+    const prev = this.displayCanvas;
+    this.displayCanvas = nextCanvas;
+    const ctx = nextCanvas.getContext('2d');
+    if (ctx) {
+      this.displayCtx = ctx;
+      if (prev.width > 0 && prev.height > 0) {
+        nextCanvas.width = prev.width;
+        nextCanvas.height = prev.height;
+        ctx.drawImage(prev, 0, 0);
+      }
+    }
   }
 
   private ensureTargets(w: number, h: number): void {

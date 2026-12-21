@@ -329,7 +329,7 @@ export function BlenderOutliner({
   );
 }
 
-function OutlinerTreeBody() {
+export function OutlinerTreeBody() {
   const { lang, t } = useBi();
   const items = useSelector(studioStore, (s) => s.sceneItems);
   const selectedUid = useSelector(studioStore, (s) => s.selectedUid);
@@ -433,7 +433,7 @@ function OutlinerTreeBody() {
   );
 }
 
-function AssetsPaneBody() {
+export function AssetsPaneBody() {
   const { lang, t } = useBi();
   const [category, setCategory] = useState<ModelCategoryId | 'all'>('books');
   const [activeKey, setActiveKey] = useState<string>('paperback-closed');
@@ -603,7 +603,7 @@ function AssetsPaneBody() {
   );
 }
 
-function SnapshotsPaneBody({ onOpenJobsModal }: { onOpenJobsModal: () => void }) {
+export function SnapshotsPaneBody({ onOpenJobsModal }: { onOpenJobsModal: () => void }) {
   const { t } = useBi();
   const snapshots = useSelector(studioStore, (s) => s.snapshots);
   const [restoreFull, setRestoreFull] = useState(false);

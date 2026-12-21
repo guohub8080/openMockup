@@ -167,7 +167,7 @@ export class BookStudio {
   private previewPaused = false;
   private resizeObserver: ResizeObserver;
 
-  constructor(private readonly container: HTMLElement) {
+  constructor(private container: HTMLElement) {
     this.renderer = new THREE.WebGLRenderer({
       antialias: true,
       alpha: true,
@@ -232,6 +232,10 @@ export class BookStudio {
       LEFT: THREE.MOUSE.ROTATE,
       MIDDLE: THREE.MOUSE.PAN,
       RIGHT: THREE.MOUSE.PAN,
+    };
+    this.controls.touches = {
+      ONE: THREE.TOUCH.ROTATE,
+      TWO: THREE.TOUCH.DOLLY_PAN,
     };
     this.controls.minPolarAngle = 0.02;
     this.controls.maxPolarAngle = Math.PI - 0.02;
@@ -530,6 +534,21 @@ export class BookStudio {
     };
   }
 
+  /** Move the persistent WebGL canvas cleanly into a new host container (e.g. desktop <-> mobile shell switch) */
+  reattachContainer(nextContainer: HTMLElement): void {
+    const isChecker = this.container.classList.contains('checkerboard');
+    if (this.container !== nextContainer) {
+      this.resizeObserver.unobserve(this.container);
+      this.container = nextContainer;
+      this.resizeObserver.observe(nextContainer);
+    }
+    nextContainer.classList.toggle('checkerboard', isChecker);
+    if (this.renderer.domElement.parentElement !== nextContainer) {
+      nextContainer.appendChild(this.renderer.domElement);
+    }
+    this.handleResize();
+  }
+
   private handleResize(): void {
     const w = this.container.clientWidth;
     const h = this.container.clientHeight;
@@ -709,6 +728,10 @@ export class BookStudio {
       LEFT: isPan ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE,
       MIDDLE: THREE.MOUSE.PAN,
       RIGHT: THREE.MOUSE.PAN,
+    };
+    this.controls.touches = {
+      ONE: isPan ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE,
+      TWO: THREE.TOUCH.DOLLY_PAN,
     };
     this.renderer.domElement.style.cursor = isPan ? 'grab' : '';
     if (mode !== 'off' && mode !== 'pan') {
@@ -992,7 +1015,8 @@ export class BookStudio {
     box.getCenter(center);
     box.getBoundingSphere(sphere);
     const r = Math.max(sphere.radius, 6.0);
-    const dist = Math.max(18, r * 3.75);
+    const portraitScale = this.camera.aspect < 1 ? 1 / Math.max(0.56, this.camera.aspect) : 1;
+    const dist = Math.max(18, r * 3.75 * portraitScale);
     const targetY = Math.max(0.5, center.y);
 
     this.controls.target.set(center.x, targetY, center.z);
@@ -1024,7 +1048,8 @@ export class BookStudio {
     box.getCenter(center);
     box.getBoundingSphere(sphere);
     const r = Math.max(sphere.radius, 6.0);
-    const dist = Math.max(18, r * 3.75);
+    const portraitScale = this.camera.aspect < 1 ? 1 / Math.max(0.56, this.camera.aspect) : 1;
+    const dist = Math.max(18, r * 3.75 * portraitScale);
     this.controls.target.set(center.x, Math.max(0.5, center.y), center.z);
     this.camera.position.set(center.x + dist * 0.44, center.y + dist * 0.5, center.z + dist * 0.84);
     this.syncOrthoFromPerspective();
@@ -1040,7 +1065,8 @@ export class BookStudio {
     box.getCenter(center);
     box.getBoundingSphere(sphere);
     const r = Math.max(sphere.radius, 6.0);
-    const dist = Math.max(18, r * 3.75);
+    const portraitScale = this.camera.aspect < 1 ? 1 / Math.max(0.56, this.camera.aspect) : 1;
+    const dist = Math.max(18, r * 3.75 * portraitScale);
 
     this.controls.target.set(center.x, Math.max(0.5, center.y), center.z);
     if (view === 'top') {

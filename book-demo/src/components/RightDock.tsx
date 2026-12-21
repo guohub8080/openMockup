@@ -265,7 +265,7 @@ function useLocalizedEnvOptions() {
 // -----------------------------------------------------------------------------
 // 1. Shape Tab — Object Geometry & Book2 Inspector
 // -----------------------------------------------------------------------------
-function ShapeInspectorTab() {
+export function ShapeInspectorTab() {
   const { lang, t } = useBi();
   const sel = useSelectedItem();
   const hasSvg = useSelector(studioStore, (s) => s.hasSvg);
@@ -771,7 +771,7 @@ function BookShapeInspector({
 // -----------------------------------------------------------------------------
 // 2. Materials Tab (with Built-in Quick PBR Swatches + Local Textures + UV)
 // -----------------------------------------------------------------------------
-function MaterialsInspectorTab({ onOpenImages }: { onOpenImages: () => void }) {
+export function MaterialsInspectorTab({ onOpenImages }: { onOpenImages: () => void }) {
   const { lang, t } = useBi();
   const sel = useSelectedItem();
   const [notice, setNotice] = useState<{ uid: string; text: string; kind: 'ok' | 'warn' } | null>(null);
@@ -1158,7 +1158,7 @@ function MaterialSlotCard({
 // -----------------------------------------------------------------------------
 // 3. Decals Tab
 // -----------------------------------------------------------------------------
-function DecalsInspectorTab() {
+export function DecalsInspectorTab() {
   const { lang, t } = useBi();
   const sel = useSelectedItem();
   const decalPickActive = useSelector(studioStore, (s) => s.decalPickActive);
@@ -1302,7 +1302,7 @@ function DecalsInspectorTab() {
 // -----------------------------------------------------------------------------
 // 4. Transform Tab (60fps `liveTransformStore`)
 // -----------------------------------------------------------------------------
-function TransformInspectorTab() {
+export function TransformInspectorTab() {
   const { lang, t } = useBi();
   const sel = useSelectedItem();
   const liveState = useSelector(liveTransformStore, (s) => s);
@@ -1415,7 +1415,7 @@ function TransformInspectorTab() {
 // -----------------------------------------------------------------------------
 // 5. Tools Tab (`@tanstack/react-form` Align / Repeat)
 // -----------------------------------------------------------------------------
-function ToolsInspectorTab({ onOpenModal }: { onOpenModal: (tab: StudioModalTab) => void }) {
+export function ToolsInspectorTab({ onOpenModal }: { onOpenModal: (tab: StudioModalTab) => void }) {
   const { t } = useBi();
   const sel = useSelectedItem();
   const items = useSelector(studioStore, (s) => s.sceneItems);
@@ -1640,7 +1640,7 @@ const CC0_HDRI_SOURCES: { nameZh: string; nameEn: string; url: string; tipZh: st
 // -----------------------------------------------------------------------------
 // 6. Studio Scope -> Lighting Tab (`lighting`)
 // -----------------------------------------------------------------------------
-function LightingInspectorTab() {
+export function LightingInspectorTab() {
   const { t } = useBi();
   const light = useSelector(studioStore, (s) => s.light);
   const customHdriLabel = useSelector(studioStore, (s) => s.customHdriLabel);
@@ -1819,7 +1819,7 @@ const FLOOR_SHADOW_PRESETS = [
   },
 ] as const;
 
-function ShadowInspectorTab() {
+export function ShadowInspectorTab() {
   const { lang, t } = useBi();
   const light = useSelector(studioStore, (s) => s.light);
   const items = useSelector(studioStore, (s) => s.sceneItems);
@@ -1958,7 +1958,7 @@ function ShadowInspectorTab() {
 // -----------------------------------------------------------------------------
 // 7. Studio Scope -> Scene & Backdrop Tab (`scene`)
 // -----------------------------------------------------------------------------
-function SceneInspectorTab({ onOpenShadowTab }: { onOpenShadowTab: () => void }) {
+export function SceneInspectorTab({ onOpenShadowTab }: { onOpenShadowTab: () => void }) {
   const { t } = useBi();
   const light = useSelector(studioStore, (s) => s.light);
   const backdropOpts = useLocalizedBackdropOptions();
@@ -2011,7 +2011,7 @@ function SceneInspectorTab({ onOpenShadowTab }: { onOpenShadowTab: () => void })
 // -----------------------------------------------------------------------------
 // 8. Studio Scope -> Camera Tab (`camera`)
 // -----------------------------------------------------------------------------
-function CameraInspectorTab() {
+export function CameraInspectorTab() {
   const { t } = useBi();
   const cam = useSelector(liveCameraStore, (s) => s);
   const fovMm = Math.round(24 / (2 * Math.tan((Math.max(10, cam.fov) * Math.PI) / 360)));
@@ -2094,7 +2094,7 @@ function CameraInspectorTab() {
 // -----------------------------------------------------------------------------
 // Unified Render Mode Sidebar (3-Engine Switch: Studio HD | GPU Path Trace | Blender)
 // -----------------------------------------------------------------------------
-function RenderSidebar({
+export function RenderSidebar({
   mode,
   onSetMode,
   onOpenModal,

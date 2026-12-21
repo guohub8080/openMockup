@@ -11,7 +11,7 @@ import {
   createRoute,
   createRouter,
 } from '@tanstack/react-router';
-import { AppShell } from '../components/AppShell';
+import { ResponsiveShellRouter } from '../components/ResponsiveShellRouter';
 import { LeftPanelTab, RightPanelTab, StudioModalTab, StudioMode } from './studioStore';
 
 export interface StudioSearchParams {
@@ -52,7 +52,7 @@ export function validateStudioSearch(search: Record<string, unknown>): StudioSea
 
 const rootRoute = createRootRoute({
   validateSearch: validateStudioSearch,
-  component: AppShell,
+  component: ResponsiveShellRouter,
 });
 
 const indexRoute = createRoute({

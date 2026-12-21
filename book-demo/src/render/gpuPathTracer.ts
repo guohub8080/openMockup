@@ -113,14 +113,29 @@ function cloneMaterialForPathTracer(mat: THREE.Material): THREE.Material {
 export class StudioGpuPathTracer {
   private ptRenderer: THREE.WebGLRenderer | null = null;
   private pathTracer: WebGLPathTracer | null = null;
-  private readonly displayCtx: CanvasRenderingContext2D;
+  private displayCtx: CanvasRenderingContext2D;
 
   private rafId = 0;
   private activeToken = 0;
   private ownedDisposables: { dispose(): void }[] = [];
 
-  constructor(private readonly displayCanvas: HTMLCanvasElement) {
+  constructor(private displayCanvas: HTMLCanvasElement) {
     this.displayCtx = displayCanvas.getContext('2d')!;
+  }
+
+  setDisplayCanvas(nextCanvas: HTMLCanvasElement): void {
+    if (this.displayCanvas === nextCanvas) return;
+    const prev = this.displayCanvas;
+    this.displayCanvas = nextCanvas;
+    const ctx = nextCanvas.getContext('2d');
+    if (ctx) {
+      this.displayCtx = ctx;
+      if (prev.width > 0 && prev.height > 0) {
+        nextCanvas.width = prev.width;
+        nextCanvas.height = prev.height;
+        ctx.drawImage(prev, 0, 0);
+      }
+    }
   }
 
   private ensureEngine(): { renderer: THREE.WebGLRenderer; tracer: WebGLPathTracer } {

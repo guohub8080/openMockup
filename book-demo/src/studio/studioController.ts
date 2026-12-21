@@ -249,7 +249,10 @@ class StudioControllerImpl {
   }
 
   mountViewport(viewportEl: HTMLElement): void {
-    if (this.studio) return;
+    if (this.studio) {
+      this.studio.reattachContainer(viewportEl);
+      return;
+    }
     const studio = new BookStudio(viewportEl);
     this.studio = studio;
 
@@ -312,10 +315,16 @@ class StudioControllerImpl {
         false,
       );
       this.putItemOnFloor(initItem.uid, false);
-      // Subtle 3/4 studio camera framing so standing cover, spine edge & page depth read crisply on dark obsidian stage
+      // Subtle 3/4 studio camera framing (pull back proportionally on narrow portrait mobile screens so cover fits cleanly)
+      const initAspect =
+        viewportEl.clientWidth > 0 && viewportEl.clientHeight > 0
+          ? viewportEl.clientWidth / viewportEl.clientHeight
+          : 1.5;
+      const portraitZoom = initAspect < 1 ? 1 / Math.max(0.56, initAspect) : 1;
+      const tY = 10.5;
       this.updateCamera({
-        position: [13.5, 14.5, 42],
-        target: [0, 10.5, 0],
+        position: [13.5 * portraitZoom, tY + (14.5 - tY) * portraitZoom, 42 * portraitZoom],
+        target: [0, tY, 0],
         fov: 32,
       });
       this.setGizmoMode('off');
@@ -330,10 +339,14 @@ class StudioControllerImpl {
     this.photoFrameEl = frameEl;
     if (!this.gpuPathTracer) {
       this.gpuPathTracer = new StudioGpuPathTracer(canvas);
+    } else {
+      this.gpuPathTracer.setDisplayCanvas(canvas);
     }
     if (!this.studio) return;
     if (!this.photoRenderer) {
       this.photoRenderer = new StudioPhotoRenderer(this.studio.renderer, canvas);
+    } else {
+      this.photoRenderer.setDisplayCanvas(canvas);
     }
   }
 

@@ -1,0 +1,1192 @@
+/* =============================================================================
+   openMockup — Dedicated Mobile / Narrow-Screen Studio Theme (`mobile.css`)
+   Strictly scoped under `.om-mobile-root` (and `body.om-mobile-active` for
+   portaled Radix dialogs/selects) so ZERO rules ever affect the Desktop shell.
+   ============================================================================= */
+
+.om-mobile-root {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  background: #131720;
+  color: var(--text-primary);
+  font-family: var(--sans);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Top Compact Floating Bar ---------- */
+.om-m-topbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: calc(50px + env(safe-area-inset-top, 0px));
+  padding: calc(env(safe-area-inset-top, 0px) + 6px) 10px 6px;
+  background: rgba(24, 26, 32, 0.94);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: 30;
+}
+
+.om-m-top-left,
+.om-m-top-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.om-m-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text-primary);
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.om-m-icon-btn:active {
+  transform: scale(0.95);
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.om-m-icon-btn.active {
+  background: rgba(71, 114, 179, 0.28);
+  border-color: rgba(114, 158, 224, 0.55);
+  color: #e8f1ff;
+}
+
+.om-m-icon-btn:disabled {
+  opacity: 0.34;
+  pointer-events: none;
+}
+
+.om-m-brand-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  flex: 0 0 auto;
+}
+
+.om-m-mode-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 11px;
+  background: rgba(10, 12, 17, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  gap: 2px;
+}
+
+.om-m-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 560;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.om-m-mode-btn.active {
+  background: #4772b3;
+  color: #ffffff;
+  box-shadow: 0 1px 6px rgba(71, 114, 179, 0.35);
+}
+
+/* ---------- Main Stage Container ---------- */
+.om-m-stage-shell {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.om-m-viewport-box {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 160px;
+  width: 100%;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.om-mobile-root .ws-webgl-layer,
+.om-mobile-root .viewport-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* ---------- Floating Viewport Overlays (Edit Mode) ---------- */
+.om-m-vp-top-right {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.om-m-vp-top-right > * {
+  pointer-events: auto;
+}
+
+.om-m-shading-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: rgba(20, 23, 30, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.om-m-mini-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.om-m-mini-ic.active {
+  background: rgba(71, 114, 179, 0.34);
+  border-color: rgba(114, 158, 224, 0.45);
+  color: #ffffff;
+}
+
+.om-m-vsep {
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.12);
+  margin: 0 2px;
+}
+
+.om-m-sphere-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.om-m-sphere-btn.active {
+  border-color: #6ea3f0;
+  background: rgba(71, 114, 179, 0.25);
+}
+
+.om-m-orb-wrap {
+  transform: scale(0.76);
+  transform-origin: top right;
+  margin-top: -4px;
+  margin-right: -4px;
+}
+
+/* Hide the desktop vertical nav buttons below orb on mobile (redundant with mobile HUD) */
+.om-m-orb-wrap .bl-nav-btns {
+  display: none;
+}
+
+/* Left floating touch gizmo rail */
+.om-m-tool-rail {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 5px;
+  border-radius: 14px;
+  background: rgba(20, 23, 30, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36);
+  z-index: 12;
+}
+
+.om-m-tool-rail.compact {
+  gap: 3px;
+  padding: 4px;
+  border-radius: 12px;
+}
+
+.om-m-tool-rail.compact .om-m-tool-btn {
+  width: 31px;
+  height: 31px;
+  border-radius: 8px;
+}
+
+.om-m-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.om-m-tool-btn.active {
+  background: #4772b3;
+  color: #ffffff;
+  border-color: rgba(130, 176, 245, 0.45);
+}
+
+.om-m-tool-btn:disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.om-m-tool-sep {
+  height: 1px;
+  width: 22px;
+  margin: 1px auto;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Floating selected object quick pill (shown when bottom sheet is collapsed) */
+.om-m-sel-pill {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px 7px 12px;
+  border-radius: 14px;
+  background: rgba(22, 25, 33, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  z-index: 12;
+}
+
+.om-m-sel-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  text-align: left;
+  padding: 2px 0;
+  cursor: pointer;
+}
+
+.om-m-sel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #5594ee;
+  flex: 0 0 auto;
+}
+
+.om-m-sel-name {
+  font-size: 13px;
+  font-weight: 560;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.om-m-sel-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.om-m-sel-acts {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.om-m-sel-act {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.om-m-sel-act.del {
+  color: #f47c7c;
+}
+
+/* ---------- Resizable / Snap Bottom Inspector Sheet ---------- */
+.om-m-sheet {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: #1b1e26;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
+  z-index: 22;
+  overflow: hidden;
+  transition: height 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.om-m-sheet.snap-half {
+  height: 46dvh;
+}
+
+.om-m-sheet.snap-full {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(100% - 14px);
+  z-index: 25;
+}
+
+.om-m-sheet-head {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 12px 8px;
+  background: #20242e;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  touch-action: none;
+}
+
+.om-m-drag-handle-hit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 0 2px;
+  cursor: grab;
+}
+
+.om-m-drag-pill {
+  width: 40px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.om-m-sheet-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.om-m-sheet-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 620;
+  color: var(--text-primary);
+  min-width: 0;
+}
+
+.om-m-sheet-title-sub {
+  font-size: 11.5px;
+  font-weight: 450;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.om-m-sheet-head-acts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.om-m-sheet-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  min-width: 30px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.om-m-sheet-btn:active {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Sub-tab scrollable chip bar inside sheet */
+.om-m-subtabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-top: 2px;
+}
+
+.om-m-subtabs::-webkit-scrollbar {
+  display: none;
+}
+
+.om-m-subtab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 540;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+
+.om-m-subtab.active {
+  background: rgba(71, 114, 179, 0.28);
+  border-color: rgba(114, 158, 224, 0.58);
+  color: #edf4ff;
+}
+
+.om-m-subtab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 10.5px;
+  font-family: var(--mono);
+}
+
+.om-m-sheet-body {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 10px 18px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.om-m-sheet-body::-webkit-scrollbar,
+.om-m-drawer-scroll::-webkit-scrollbar,
+.om-m-blender-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.om-m-sheet-body::-webkit-scrollbar-track,
+.om-m-drawer-scroll::-webkit-scrollbar-track,
+.om-m-blender-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.om-m-sheet-body::-webkit-scrollbar-thumb,
+.om-m-drawer-scroll::-webkit-scrollbar-thumb,
+.om-m-blender-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+}
+
+/* Make reused inspector/catalog containers fill the mobile sheet cleanly */
+.om-m-sheet-body .bx-panel-shell,
+.om-m-sheet-body .sidebar-view,
+.om-m-sheet-body .bl-tr-assets,
+.om-m-sheet-body .bl-tr-snaps {
+  height: auto;
+  min-height: 100%;
+  background: transparent;
+}
+
+.om-m-sheet-body .panel-scroll,
+.om-m-sheet-body .bl-tr-assets-scroll,
+.om-m-sheet-body .bl-outliner-list {
+  overflow: visible;
+  height: auto;
+  max-height: none;
+  padding: 0;
+}
+
+.om-m-sheet-body .bx-insp-title {
+  display: none;
+}
+
+/* ---------- Touch-Ergonomic Overrides for Reused Controls (Strictly Scoped!) ---------- */
+.om-mobile-root .dcc-section {
+  border-radius: 12px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.025);
+  overflow: hidden;
+}
+
+.om-mobile-root .dcc-section-head {
+  min-height: 42px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.om-mobile-root .dcc-section-body {
+  padding: 10px 12px 12px;
+  gap: 10px;
+}
+
+.om-mobile-root .dcc-field {
+  gap: 6px;
+}
+
+.om-mobile-root .dcc-label,
+.om-mobile-root .dcc-seg-label,
+.om-mobile-root .bx-row-label {
+  font-size: 12.5px;
+}
+
+.om-mobile-root .bl-slider-bar {
+  min-height: 36px;
+  border-radius: 9px;
+  touch-action: pan-y;
+}
+
+.om-mobile-root .bl-slider-inner {
+  padding: 0 11px;
+}
+
+.om-mobile-root .bl-slider-label,
+.om-mobile-root .bl-slider-val {
+  font-size: 12.5px;
+}
+
+.om-mobile-root .dcc-btn,
+.om-mobile-root .dcc-action-btn {
+  min-height: 38px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+}
+
+.om-mobile-root .dcc-toggle-row {
+  min-height: 38px;
+  padding: 4px 0;
+}
+
+.om-mobile-root .sh-select-trigger,
+.om-mobile-root .bl-tr-cat-trigger,
+.om-mobile-root .dcc-input {
+  min-height: 38px;
+  border-radius: 10px;
+  font-size: 13px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.om-mobile-root .dcc-seg-row,
+.om-mobile-root .dcc-action-row {
+  border-radius: 10px;
+  gap: 4px;
+}
+
+.om-mobile-root .dcc-seg-btn {
+  min-height: 36px;
+  font-size: 12.5px;
+  border-radius: 8px;
+}
+
+.om-mobile-root .tr-xyz-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.om-mobile-root .bl-axis-row {
+  min-height: 36px;
+  border-radius: 9px;
+  touch-action: pan-y;
+}
+
+.om-mobile-root .bl-axis-step {
+  width: 32px;
+  min-width: 32px;
+  opacity: 0.9;
+}
+
+.om-mobile-root .bl-tr-asset-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 8px;
+}
+
+@media (max-width: 360px) {
+  .om-mobile-root .bl-tr-asset-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.om-mobile-root .bl-asset-card.compact {
+  border-radius: 12px;
+  padding: 10px 6px 8px;
+  min-height: 92px;
+}
+
+.om-mobile-root .bl-asset-add {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  opacity: 1;
+}
+
+.om-mobile-root .bl-asset-label {
+  font-size: 11.5px;
+}
+
+.om-mobile-root .bl-render-engine-tabs {
+  margin-bottom: 10px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.om-mobile-root .bl-render-engine-tab {
+  min-height: 38px;
+  font-size: 12.5px;
+}
+
+/* Mobile Touch Outliner Pane */
+.om-m-outliner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.om-m-outliner-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 2px 4px;
+}
+
+.om-m-outliner-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.om-m-sheet-btn.primary {
+  background: rgba(71, 114, 179, 0.28);
+  border-color: rgba(114, 158, 224, 0.5);
+  color: #edf4ff;
+  gap: 4px;
+  padding: 0 10px;
+}
+
+.om-m-outliner-empty {
+  padding: 24px 12px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.om-m-outliner-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.om-m-outliner-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 6px 8px 6px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+}
+
+.om-m-outliner-row.selected {
+  background: rgba(71, 114, 179, 0.22);
+  border-color: rgba(114, 158, 224, 0.52);
+}
+
+.om-m-outliner-row.dimmed {
+  opacity: 0.48;
+}
+
+.om-m-outliner-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  flex: 0 0 auto;
+}
+
+.om-m-outliner-ic.mesh {
+  color: #7cc4ff;
+}
+
+.om-m-outliner-ic.light {
+  color: #f6c453;
+}
+
+.om-m-outliner-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 540;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.om-m-outliner-acts {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+body.om-mobile-active .sh-select-item {
+  min-height: 36px;
+  font-size: 13px;
+}
+
+/* ---------- Bottom 5-Tab Navigation Bar ---------- */
+.om-m-bottom-nav {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 5px 6px calc(env(safe-area-inset-bottom, 0px) + 6px);
+  background: rgba(20, 22, 28, 0.96);
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  z-index: 30;
+}
+
+.om-m-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 46px;
+  border: none;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 540;
+  cursor: pointer;
+  transition: color 0.14s ease, background 0.14s ease;
+}
+
+.om-m-nav-item.active {
+  color: #79aef7;
+  background: rgba(71, 114, 179, 0.16);
+}
+
+.om-m-nav-item.render-accent.active {
+  color: #f3b26a;
+  background: rgba(232, 140, 56, 0.18);
+}
+
+/* ---------- Mobile Render Stage ---------- */
+.om-m-render-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #12151d;
+  z-index: 16;
+}
+
+.om-m-render-stage.hidden {
+  display: none;
+}
+
+.om-m-render-preview {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  overflow: hidden;
+}
+
+.om-m-render-preview .photo-canvas-frame {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.om-m-render-footer {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  background: #1a1d25;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.om-m-render-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.om-m-render-status-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.om-m-render-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+}
+
+.om-m-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 560;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.om-m-action-btn.primary {
+  background: #4772b3;
+  border-color: rgba(132, 178, 245, 0.45);
+  color: #ffffff;
+}
+
+.om-m-action-btn.accent {
+  background: #2f7a57;
+  border-color: rgba(94, 214, 157, 0.4);
+  color: #ffffff;
+}
+
+.om-m-action-btn:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Mobile Blender Card inside Render Stage */
+.om-m-blender-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.om-m-blender-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* ---------- Mobile 2D Curve / Dieline Sheet ---------- */
+.om-m-curve-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 54dvh;
+  display: flex;
+  flex-direction: column;
+  background: #171a22;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.52);
+  z-index: 26;
+  overflow: hidden;
+}
+
+.om-m-curve-sheet.hidden {
+  display: none;
+}
+
+.om-m-curve-body {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  touch-action: none;
+}
+
+/* ---------- Slide-Over Project / File Menu Drawer ---------- */
+.om-m-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 8, 12, 0.62);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 60;
+  display: flex;
+}
+
+.om-m-drawer {
+  width: min(312px, 84vw);
+  height: 100%;
+  background: #1a1d26;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-shadow: 12px 0 36px rgba(0, 0, 0, 0.55);
+}
+
+.om-m-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 14px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.om-m-drawer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.om-m-drawer-title {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.om-m-drawer-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.om-m-drawer-scroll {
+  flex: 1 1 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px 10px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.om-m-drawer-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.om-m-drawer-glabel {
+  padding: 0 8px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.om-m-drawer-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.om-m-drawer-item:active {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.om-m-drawer-item:disabled {
+  opacity: 0.36;
+  pointer-events: none;
+}
+
+.om-m-drawer-item-l {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.om-m-drawer-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(71, 114, 179, 0.24);
+  color: #9dc2fa;
+  font-size: 11px;
+  font-weight: 560;
+}
+
+/* ---------- Floating Toast (Above Mobile Bottom Bar) ---------- */
+.om-m-toast {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  max-width: calc(100vw - 28px);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(23, 27, 36, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f0f4fc;
+  font-size: 12.5px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  z-index: 70;
+  pointer-events: none;
+  text-align: center;
+}
+
+.om-m-toast.ok {
+  border-color: rgba(72, 199, 142, 0.5);
+  color: #a8f0cb;
+}
+
+.om-m-toast.warn {
+  border-color: rgba(242, 168, 75, 0.55);
+  color: #ffd59c;
+}
+
+/* ---------- Mobile Responsive Override for Shared Radix Dialogs (StudioModals) ---------- */
+body.om-mobile-active .studio-modal {
+  width: calc(100vw - 16px) !important;
+  max-width: 100vw !important;
+  height: min(84dvh, 720px) !important;
+  max-height: 88dvh !important;
+  border-radius: 16px !important;
+}
+
+body.om-mobile-active .modal-header {
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px !important;
+}
+
+body.om-mobile-active .modal-tabs {
+  overflow-x: auto;
+  max-width: 100%;
+  scrollbar-width: none;
+}
+
+body.om-mobile-active .modal-body {
+  padding: 10px 12px !important;
+}
+
+body.om-mobile-active .script-layout {
+  grid-template-columns: 1fr !important;
+}
