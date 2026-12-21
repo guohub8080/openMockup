@@ -19,6 +19,7 @@ import {
   Monitor,
   Package,
   Plug,
+  Smartphone,
   Sparkles,
   Upload,
   X,
@@ -29,11 +30,15 @@ import { StudioModalTab, studioStore } from '../../studio/studioStore';
 
 export function MobileFileDrawer({
   open,
+  safeAreaEnabled,
+  onToggleSafeArea,
   onClose,
   onOpenModal,
   onSwitchToDesktop,
 }: {
   open: boolean;
+  safeAreaEnabled: boolean;
+  onToggleSafeArea: () => void;
   onClose: () => void;
   onOpenModal: (tab: StudioModalTab) => void;
   onSwitchToDesktop: () => void;
@@ -225,7 +230,7 @@ export function MobileFileDrawer({
                 <Grid3x3 size={16} />
                 <span>{t('显示参考网格', 'Show Ground Grid')}</span>
               </span>
-              <span className="om-m-drawer-pill">
+              <span className={`om-m-drawer-pill${light.showGrid ? '' : ' muted'}`}>
                 {light.showGrid ? t('已开', 'On') : t('已关', 'Off')}
               </span>
             </button>
@@ -238,7 +243,7 @@ export function MobileFileDrawer({
                 <Layers size={16} />
                 <span>{t('显示地面阴影', 'Show Floor Shadow')}</span>
               </span>
-              <span className="om-m-drawer-pill">
+              <span className={`om-m-drawer-pill${light.showFloor ? '' : ' muted'}`}>
                 {light.showFloor ? t('已开', 'On') : t('已关', 'Off')}
               </span>
             </button>
@@ -304,6 +309,26 @@ export function MobileFileDrawer({
                 <span>{t('界面语言', 'Language')}</span>
               </span>
               <span className="om-m-drawer-pill">{lang === 'zh' ? '切换 English' : '切换中文'}</span>
+            </button>
+            <button
+              type="button"
+              id="mobile-safe-area-toggle"
+              aria-pressed={safeAreaEnabled}
+              className="om-m-drawer-item"
+              onClick={onToggleSafeArea}
+            >
+              <span className="om-m-drawer-item-l">
+                <Smartphone size={16} />
+                <span className="om-m-drawer-item-text">
+                  <span>{t('避开刘海与底部手势条', 'Safe-Area Insets')}</span>
+                  <span className="om-m-drawer-item-sub">
+                    {t('浏览器内通常无需开启，全屏/PWA 可打开', 'Off in normal browser; enable for fullscreen/PWA')}
+                  </span>
+                </span>
+              </span>
+              <span className={`om-m-drawer-pill${safeAreaEnabled ? '' : ' muted'}`}>
+                {safeAreaEnabled ? t('已开', 'On') : t('已关', 'Off')}
+              </span>
             </button>
             <button
               type="button"

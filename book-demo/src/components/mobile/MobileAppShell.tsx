@@ -80,6 +80,24 @@ type LookSubTab = 'materials' | 'decals';
 type StudioSubTab = 'lighting' | 'shadow' | 'scene' | 'camera';
 type SheetSnap = 'closed' | 'half' | 'full';
 
+const SAFE_AREA_STORAGE_KEY = 'openmockup:mobile-safe-area';
+
+function readInitialSafeArea(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    const saved = window.localStorage.getItem(SAFE_AREA_STORAGE_KEY);
+    if (saved === '1') return true;
+    if (saved === '0') return false;
+  } catch {
+    /* ignore */
+  }
+  const isStandalone =
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.matchMedia('(display-mode: fullscreen)').matches ||
+    Boolean((window.navigator as { standalone?: boolean }).standalone);
+  return isStandalone;
+}
+
 function Rotate3dAxisIcon() {
   return (
     <svg
@@ -116,6 +134,7 @@ export default function MobileAppShell({
   const isRenderMode = mode === 'photo' || mode === 'blender';
 
   const [menuOpen, setMenuOpen] = useState(false);
+  const [safeAreaEnabled, setSafeAreaEnabled] = useState<boolean>(readInitialSafeArea);
   const [activeTab, setActiveTab] = useState<MobileDockTab>('shape');
   const [sheetSnap, setSheetSnap] = useState<SheetSnap>('closed');
   const [modelsSub, setModelsSub] = useState<ModelsSubTab>('assets');
@@ -168,6 +187,33 @@ export default function MobileAppShell({
       document.body.classList.remove('om-mobile-active');
     };
   }, []);
+
+  // Sync viewport-fit=cover ONLY when user enables Safe-Area avoidance (normal browsers handle bars natively)
+  useEffect(() => {
+    const meta = document.querySelector('meta[name="viewport"]');
+    if (!meta) return;
+    meta.setAttribute(
+      'content',
+      safeAreaEnabled
+        ? 'width=device-width, initial-scale=1.0, viewport-fit=cover'
+        : 'width=device-width, initial-scale=1.0',
+    );
+    return () => {
+      meta.setAttribute('content', 'width=device-width, initial-scale=1.0');
+    };
+  }, [safeAreaEnabled]);
+
+  const handleToggleSafeArea = () => {
+    setSafeAreaEnabled((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(SAFE_AREA_STORAGE_KEY, next ? '1' : '0');
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+  };
 
   useEffect(() => {
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
@@ -292,7 +338,12 @@ export default function MobileAppShell({
 
   return (
     <TooltipProvider delayDuration={400}>
-      <div className="om-mobile-root" data-theme="dark" data-ui-shell="mobile">
+      <div
+        className="om-mobile-root"
+        data-theme="dark"
+        data-ui-shell="mobile"
+        data-safe-area={safeAreaEnabled ? 'on' : 'off'}
+      >
         {/* Compact Touch Top Bar */}
         <header className="om-m-topbar" id="mobile-topbar">
           <div className="om-m-top-left">
@@ -863,6 +914,8 @@ export default function MobileAppShell({
         {/* Slide-Over Project & Tools Menu */}
         <MobileFileDrawer
           open={menuOpen}
+          safeAreaEnabled={safeAreaEnabled}
+          onToggleSafeArea={handleToggleSafeArea}
           onClose={() => setMenuOpen(false)}
           onOpenModal={(tab) => patchSearch({ modal: tab })}
           onSwitchToDesktop={onSwitchToDesktop}

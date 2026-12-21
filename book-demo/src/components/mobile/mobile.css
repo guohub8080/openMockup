@@ -5,6 +5,8 @@
    ============================================================================= */
 
 .om-mobile-root {
+  --om-safe-top: 0px;
+  --om-safe-bottom: 0px;
   position: fixed;
   inset: 0;
   display: flex;
@@ -20,6 +22,11 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+.om-mobile-root[data-safe-area='on'] {
+  --om-safe-top: env(safe-area-inset-top, 0px);
+  --om-safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
 /* ---------- Top Compact Floating Bar ---------- */
 .om-m-topbar {
   flex: 0 0 auto;
@@ -27,8 +34,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  min-height: calc(50px + env(safe-area-inset-top, 0px));
-  padding: calc(env(safe-area-inset-top, 0px) + 6px) 10px 6px;
+  min-height: calc(44px + var(--om-safe-top));
+  padding: calc(var(--om-safe-top) + 4px) 10px 4px;
   background: rgba(24, 26, 32, 0.94);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(14px);
@@ -835,7 +842,7 @@ body.om-mobile-active .sh-select-item {
   flex: 0 0 auto;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  padding: 5px 6px calc(env(safe-area-inset-bottom, 0px) + 6px);
+  padding: 3px 6px calc(var(--om-safe-bottom) + 4px);
   background: rgba(20, 22, 28, 0.96);
   border-top: 1px solid rgba(255, 255, 255, 0.09);
   backdrop-filter: blur(16px);
@@ -848,8 +855,8 @@ body.om-mobile-active .sh-select-item {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  min-height: 46px;
+  gap: 2px;
+  min-height: 44px;
   border: none;
   border-radius: 11px;
   background: transparent;
@@ -1034,8 +1041,8 @@ body.om-mobile-active .sh-select-item {
   border-right: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   flex-direction: column;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-top: var(--om-safe-top);
+  padding-bottom: var(--om-safe-bottom);
   box-shadow: 12px 0 36px rgba(0, 0, 0, 0.55);
 }
 
@@ -1124,6 +1131,19 @@ body.om-mobile-active .sh-select-item {
   min-width: 0;
 }
 
+.om-m-drawer-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.om-m-drawer-item-sub {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+
 .om-m-drawer-pill {
   padding: 2px 8px;
   border-radius: 999px;
@@ -1131,6 +1151,13 @@ body.om-mobile-active .sh-select-item {
   color: #9dc2fa;
   font-size: 11px;
   font-weight: 560;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.om-m-drawer-pill.muted {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
 }
 
 /* ---------- Floating Toast (Above Mobile Bottom Bar) ---------- */
@@ -1138,7 +1165,7 @@ body.om-mobile-active .sh-select-item {
   position: fixed;
   left: 50%;
   transform: translateX(-50%);
-  bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(60px + var(--om-safe-bottom));
   max-width: calc(100vw - 28px);
   padding: 8px 14px;
   border-radius: 999px;
