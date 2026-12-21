@@ -1,24 +1,24 @@
 /**
- * 5-Tier Multi-CDN Webfont Lazy Loader backed by `guohub8080/guohub-fonts`.
+ * 5-Tier Multi-CDN Webfont Lazy Loader backed by `guohub8080/expub-font`.
  *
  * Tier priority (identical immutable assets across all mirrors, unicode-range chunked `.woff2`):
  *   1. Cloudflare R2 custom domain (`https://assets.guohub.top/font/`) — China-friendly & edge-cached
  *   2. jsDelivr Fastly China-optimized mirror (`@v1.6`)
  *   3. jsDelivr global CDN (`@v1.6`)
- *   4. Cloudflare Pages (`https://guohub-fonts.pages.dev/`)
- *   5. GitHub Pages (`https://guohub8080.github.io/guohub-fonts/`)
+ *   4. Cloudflare Pages (`https://expub-font.pages.dev/`)
+ *   5. GitHub Pages (`https://guohub8080.github.io/expub-font/`)
  *
  * Non-blocking (`font-display: swap`): falls back gracefully to system fonts if all mirrors are offline.
  */
 
-const GUOHUB_FONTS_TAG = 'v1.6';
+const EXPUB_FONT_TAG = 'v1.6';
 
 const CDN_PREFIXES: readonly string[] = [
   'https://assets.guohub.top/font/',
-  `https://fastly.jsdelivr.net/gh/guohub8080/guohub-fonts@${GUOHUB_FONTS_TAG}/`,
-  `https://cdn.jsdelivr.net/gh/guohub8080/guohub-fonts@${GUOHUB_FONTS_TAG}/`,
-  'https://guohub-fonts.pages.dev/',
-  'https://guohub8080.github.io/guohub-fonts/',
+  `https://fastly.jsdelivr.net/gh/guohub8080/expub-font@${EXPUB_FONT_TAG}/`,
+  `https://cdn.jsdelivr.net/gh/guohub8080/expub-font@${EXPUB_FONT_TAG}/`,
+  'https://expub-font.pages.dev/',
+  'https://guohub8080.github.io/expub-font/',
 ];
 
 interface WebfontSpec {
